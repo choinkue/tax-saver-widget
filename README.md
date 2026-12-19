@@ -4,7 +4,7 @@
 외부 API·외부 라이브러리·외부 폰트 요청 없이 **클라이언트 JS만으로 즉시(1회 평균 0.002ms) 계산**합니다.
 
 - 기준: **2026년 현행 소득세법 제59조의3 · 조세특례제한법 제91조의18** (2026-12-19 확인)
-- 제작·검증일: 2026-12-19 · **로컬 제작·검증까지 완료**(GitHub Pages 배포는 별도 승인 작업 — 아래 “배포 상태” 참고) · 티스토리/네이버 로그인 0회
+- 제작·검증일: 2026-12-19 · GitHub Pages 배포: 2026-12-19 (https://choinkue.github.io/tax-saver-widget/widget.html, HTTP 200 확인) · 티스토리/네이버 로그인 0회
 
 ## 파일 구성
 
@@ -95,15 +95,16 @@
 2. 티스토리 글 편집기 **HTML 모드**에서 위젯을 넣을 위치에 통째로 붙여넣습니다.
 3. 위젯이 렌더링 후 높이를 `postMessage`로 보내면 스니펫이 iframe 높이를 그 값으로 맞춥니다(입력·선택 변경 시에도 재조절).
 
-> ⚠️ `embed_snippet.html`의 `src`는 배포 예정 주소(`https://choinkue.github.io/tax-saver-widget/widget.html`)입니다. **아직 GitHub Pages에 배포하지 않았으므로 이 주소는 현재 열리지 않습니다.** 배포 전 로컬 확인은 `src`를 `widget.html`로 바꿔 테스트하면 됩니다(`test_widget.py`가 이 치환으로 임베드 하네스를 검증함).
+> ✅ `embed_snippet.html`의 `src`는 GitHub Pages 배포 주소(`https://choinkue.github.io/tax-saver-widget/widget.html`)로 연결돼 있습니다(2026-12-19 공개 배포, HTTP 200 확인). 통째로 복사해 붙여넣으면 됩니다.
 >
 > 티스토리 로그인·본문 수정은 하지 않았습니다. 기존 발행 글에 넣으려면 조인규 측 승인 뒤 **다음 1회 로그인 묶음**에서 처리하세요.
 
 ## 배포 상태
 
-- **로컬 제작·전수 테스트 완료. GitHub 푸시·Pages 배포는 이 작업 범위가 아니어서 하지 않았습니다.**
-- 다음 단계(승인 시): `@choinkue` GitHub에 공개 저장소 `tax-saver-widget` 생성 → `widget.html`·`index.html`·`widget.js`·`config.js`·`embed_snippet.html`·`README.md`·`llms.txt` 푸시 → `main` / `(root)` GitHub Pages 활성화 → `https://choinkue.github.io/tax-saver-widget/widget.html` HTTP 200 확인. `embed_snippet.html`의 `src`는 이미 그 주소로 맞춰 두었습니다.
-- `gold-tax-widget`과 별도 저장소로 두는 것이 충돌이 없습니다.
+- **GitHub Pages 배포 완료 (2026-12-19)** — 공개 저장소 https://github.com/choinkue/tax-saver-widget · Pages `main` / `(root)`(legacy, HTTPS 강제) · 상태 `built`
+- 라이브: `https://choinkue.github.io/tax-saver-widget/widget.html` → **HTTP 200** · 진입점 `https://choinkue.github.io/tax-saver-widget/` → **HTTP 200** (`index.html` = `widget.html`과 동일 내용)
+- 저장소에는 `widget.html`·`index.html`·`widget.js`·`config.js`·`embed_snippet.html`·`llms.txt`·`README.md` 7개 파일만 있으며 서빙 파일이 로컬과 바이트 동일함을 확인. `test_widget.py`·`test_report.txt`·`shots/`는 로컬 전용.
+- `embed_snippet.html`의 `src`는 위 라이브 주소로 연결돼 있습니다. `gold-tax-widget`과 별도 저장소라 충돌이 없습니다.
 
 ## 설정 (`config.js`) 교체 가이드
 
