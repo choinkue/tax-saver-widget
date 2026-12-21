@@ -3,509 +3,147 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>연금저축·IRP 세액공제 &amp; ISA 절세 계산기</title>
-<meta name="description" content="연간 연금저축·IRP 납입액과 예상 배당·이자 수익만 넣으면 연말정산 예상 환급액과 ISA 활용 추가 절세액을 바로 계산합니다. 2026년 세법 기준.">
+<title>연금저축·IRP 세금 환급 계산기 | 투자탐험가</title>
+<meta name="description" content="1년에 연금저축·IRP에 넣는 돈만 고르면 연말정산에서 돌려받을 세금과 ISA로 아끼는 세금을 바로 알려주는 쉬운 계산기. 2026년 세법 기준.">
 <style>
-  :root {
-    --navy: #0f2942;
-    --navy2: #163a5f;
-    --teal: #0f766e;
-    --teal-bg: #ecfdf5;
-    --line: #d7e1ee;
-    --soft: #f4f7fb;
-    --ink: #1f2937;
-    --muted: #6b7280;
-    --amber: #b45309;
-    --amber-bg: #fff7e6;
-    --red: #b42318;
-    --red-bg: #fef3f2;
+  :root{
+    --navy:#0f2942; --ink:#16233a; --muted:#4b5563; --line:#cfd9e6;
+    --soft:#f2f6fb; --accent:#0b6b57; --accent-bg:#e8f7f1; --gold:#b45309; --gold-bg:#fff7e6;
+    --red:#b42318; --red-bg:#fef2f2;
   }
-  * { box-sizing: border-box; }
-  [hidden] { display: none !important; }
-  html, body { margin: 0; padding: 0; background: #ffffff; }
-  body {
-    font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    color: var(--ink);
-    -webkit-text-size-adjust: 100%;
-    line-height: 1.45;
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0;background:#fff}
+  body{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);font-size:18px;line-height:1.45;-webkit-text-size-adjust:100%}
+  .w{max-width:680px;margin:0 auto;padding:14px 12px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+  .w-title{margin:0;font-size:24px;line-height:1.28;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+  .w-sub{margin:6px 0 0;font-size:17px;color:var(--muted);line-height:1.45}
+  .w-q{margin:16px 0 7px;font-size:18px;font-weight:800;color:var(--navy);line-height:1.3}
+  .w-q b{display:inline-block;min-width:26px;height:26px;line-height:26px;margin-right:6px;border-radius:999px;background:var(--navy);color:#fff;font-size:15px;text-align:center;vertical-align:2px}
+  .w-field{display:flex;align-items:center;gap:8px;min-height:58px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:var(--soft)}
+  .w-field:focus-within{border-color:var(--accent);background:#fff}
+  .w-field input{flex:1 1 auto;min-width:0;width:100%;height:52px;border:0;background:transparent;outline:none;font-family:inherit;font-size:26px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+  .w-field input::-webkit-outer-spin-button,.w-field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .w-field input[type="number"]{-moz-appearance:textfield;appearance:textfield}
+  .w-unit{flex:0 0 auto;font-size:18px;font-weight:700;color:var(--muted)}
+  .w-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .w-chip{flex:1 1 0;min-width:84px;min-height:50px;padding:6px 8px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--navy);font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;line-height:1.25}
+  .w-chip:hover{border-color:var(--navy)}
+  .w-chip.is-on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .w-chip small{display:block;font-size:15px;font-weight:600;color:var(--muted)}
+  .w-chip.is-on small{color:rgba(255,255,255,.85)}
+  .w-seg{display:flex;gap:8px}
+  .w-seg .w-chip{min-height:54px}
+  .w-hero{margin-top:16px;padding:16px 16px 15px;border-radius:16px;background:var(--navy);color:#fff}
+  .w-hero-label{margin:0;font-size:17px;font-weight:700;color:rgba(255,255,255,.85)}
+  .w-hero-value{margin:2px 0 0;font-size:clamp(30px,8vw,40px);line-height:1.15;font-weight:800;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums}
+  .w-hero-line{margin:10px 0 0;padding-top:10px;border-top:1px solid rgba(255,255,255,.22);font-size:18px;font-weight:700;line-height:1.45;color:#fff}
+  .w-hero-line em{font-style:normal;color:#7de3c4}
+  .w-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px}
+  .w-tile{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+  .w-tile-label{margin:0;font-size:16px;font-weight:700;color:var(--muted)}
+  .w-tile-value{margin:2px 0 0;font-size:24px;font-weight:800;color:var(--navy);line-height:1.2;font-variant-numeric:tabular-nums}
+  .w-tile-sub{margin:2px 0 0;font-size:15px;color:var(--muted);line-height:1.4}
+  .w-msg{margin:10px 0 0;padding:10px 12px;border-radius:10px;font-size:17px;font-weight:700;line-height:1.45}
+  .w-msg.ok{background:var(--accent-bg);color:#0a5a49}
+  .w-msg.warn{background:var(--red-bg);color:var(--red)}
+  .w-msg.tip{background:var(--gold-bg);color:#8a4b06}
+  .w-more{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);overflow:hidden}
+  .w-more summary{display:flex;align-items:center;min-height:54px;padding:0 14px;font-size:17px;font-weight:800;color:var(--navy);cursor:pointer;list-style:none}
+  .w-more summary::-webkit-details-marker{display:none}
+  .w-more summary::after{content:"＋";margin-left:auto;font-size:20px;font-weight:800;color:var(--muted)}
+  .w-more[open] summary::after{content:"－"}
+  .w-more-body{padding:2px 14px 14px;background:#fff;border-top:1px solid var(--line)}
+  .w-more-body p{margin:9px 0 0;font-size:16px;line-height:1.6;color:#374151}
+  .w-more-body b{color:var(--navy)}
+  .w-cta{display:block;margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--navy);color:#fff;text-decoration:none}
+  .w-cta-label{margin:0;font-size:15px;font-weight:700;color:#7de3c4}
+  .w-cta-title{margin:2px 0 0;font-size:18px;font-weight:800;line-height:1.35}
+  .w-cta-more{margin:4px 0 0;font-size:15px;color:#cbd5e1;line-height:1.4}
+  .w-links{margin:10px 0 0;padding:0;list-style:none}
+  .w-links li+li{margin-top:6px}
+  .w-links a{display:flex;align-items:center;min-height:48px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);font-size:17px;font-weight:700;text-decoration:none;line-height:1.35}
+  .w-links a::after{content:"›";margin-left:auto;color:var(--accent);font-size:20px}
+  .w-foot{margin:10px 2px 0;font-size:15px;line-height:1.55;color:#6b7280}
+  @media (max-width:359px){
+    .w-title{font-size:22px}
+    .w-field input{font-size:22px}
   }
-  .tsw {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 14px 12px 14px;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: #fff;
-    overflow: hidden;
-    word-break: keep-all;
-    overflow-wrap: anywhere;
-  }
-  .tsw-head { padding: 2px 2px 0; }
-  .tsw-kicker {
-    margin: 0 0 3px;
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--teal);
-    letter-spacing: .02em;
-  }
-  .tsw-title {
-    margin: 0;
-    font-size: 19px;
-    line-height: 1.3;
-    font-weight: 800;
-    color: var(--navy);
-    letter-spacing: -.01em;
-  }
-  .tsw-sub {
-    margin: 5px 0 0;
-    font-size: 12.5px;
-    color: var(--muted);
-    line-height: 1.5;
-  }
-
-  /* 입력 */
-  .tsw-inputs {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(134px, 1fr));
-    gap: 8px;
-    margin-top: 12px;
-  }
-  .tsw-field {
-    min-width: 0;
-    background: var(--soft);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 7px 10px 8px;
-  }
-  .tsw-field label {
-    display: block;
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--muted);
-    line-height: 1.3;
-    margin-bottom: 1px;
-  }
-  .tsw-input-wrap { display: flex; align-items: baseline; gap: 4px; min-width: 0; }
-  .tsw-input-wrap input {
-    width: 100%;
-    min-width: 0;
-    border: 0;
-    background: transparent;
-    padding: 0;
-    outline: none;
-    font-family: inherit;
-    font-size: 20px;
-    font-weight: 800;
-    color: var(--navy);
-    font-variant-numeric: tabular-nums;
-  }
-  .tsw-input-wrap span { font-size: 12px; color: var(--muted); white-space: nowrap; }
-  .tsw-input-wrap input::-webkit-outer-spin-button,
-  .tsw-input-wrap input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-  .tsw-input-wrap input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
-  .tsw-field:focus-within { border-color: var(--teal); box-shadow: 0 0 0 2px rgba(15, 118, 110, .14); }
-  .tsw-field small { display: block; margin-top: 1px; font-size: 10px; color: var(--muted); line-height: 1.3; }
-
-  /* 옵션: 총급여 구간 + ISA 유형 */
-  .tsw-options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .tsw-seg {
-    flex: 1 1 260px;
-    min-width: 0;
-    margin: 0;
-    padding: 5px 8px 8px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-  }
-  .tsw-seg legend { padding: 0 4px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
-  .tsw-seg label { position: relative; flex: 1 1 0; min-width: 0; text-align: center; }
-  .tsw-seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .tsw-seg label > span {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1px;
-    height: 100%;
-    padding: 6px 4px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: #fff;
-    color: var(--navy2);
-    line-height: 1.25;
-    cursor: pointer;
-  }
-  .tsw-seg label > span b { font-size: 12px; font-weight: 800; white-space: normal; }
-  .tsw-seg label > span small { font-size: 10.5px; font-weight: 600; color: var(--muted); }
-  .tsw-seg input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; }
-  .tsw-seg input:checked + span small { color: rgba(255, 255, 255, .82); }
-  .tsw-seg input:focus-visible + span { outline: 2px solid var(--teal); outline-offset: 1px; }
-  .tsw-hint { margin: 5px 2px 0; font-size: 10.5px; color: var(--muted); line-height: 1.45; }
-
-  /* 요약 타일 */
-  .tsw-summary {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 11px;
-  }
-  .tsw-stat {
-    min-width: 0;
-    padding: 8px 10px 9px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--soft);
-  }
-  .tsw-stat.is-hero { grid-column: 1 / -1; background: var(--navy); border-color: var(--navy); }
-  .tsw-stat-label { margin: 0; font-size: 11px; font-weight: 600; color: var(--muted); line-height: 1.3; }
-  .tsw-stat.is-hero .tsw-stat-label { color: rgba(255, 255, 255, .72); }
-  .tsw-stat-value {
-    margin: 2px 0 0;
-    font-size: 17px;
-    font-weight: 800;
-    color: var(--navy);
-    line-height: 1.3;
-    font-variant-numeric: tabular-nums;
-  }
-  .tsw-stat.is-hero .tsw-stat-value { font-size: 23px; color: #fff; letter-spacing: -.02em; }
-  .tsw-stat-sub { margin: 1px 0 0; font-size: 11px; color: var(--muted); line-height: 1.35; }
-  .tsw-stat.is-hero .tsw-stat-sub { color: rgba(255, 255, 255, .78); }
-
-  /* 결과 카드 */
-  .tsw-results { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 9px; }
-  @media (min-width: 640px) {
-    .tsw-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  .tsw-card {
-    min-width: 0;
-    padding: 10px 12px 11px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: #fff;
-  }
-  .tsw-card-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-  .tsw-card h2 { margin: 0; font-size: 13.5px; font-weight: 800; color: var(--navy); line-height: 1.3; }
-  .tsw-pill {
-    flex: 0 0 auto;
-    padding: 2px 7px;
-    border-radius: 999px;
-    background: #e2e8f0;
-    color: #475569;
-    font-size: 10.5px;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  .tsw-pill.accent { background: var(--teal); color: #fff; }
-  .tsw-big {
-    margin: 7px 0 0;
-    font-size: 23px;
-    font-weight: 800;
-    color: var(--navy);
-    letter-spacing: -.02em;
-    line-height: 1.25;
-    font-variant-numeric: tabular-nums;
-  }
-  .tsw-big-label { margin: 0 0 7px; font-size: 11px; color: var(--muted); }
-  .tsw-rows { margin: 0; display: flex; flex-direction: column; gap: 3px; }
-  .tsw-rows > div { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; min-width: 0; }
-  .tsw-rows dt { flex: 0 0 auto; font-size: 12px; color: var(--muted); }
-  .tsw-rows dd {
-    margin: 0;
-    min-width: 0;
-    text-align: right;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--navy);
-    font-variant-numeric: tabular-nums;
-    overflow-wrap: anywhere;
-  }
-  .tsw-rows dd em { margin-left: 3px; font-style: normal; font-size: 11px; font-weight: 600; color: var(--teal); }
-  .tsw-rows dd em.is-warn { color: var(--red); }
-  .tsw-rows dt em { font-style: normal; font-weight: 600; color: var(--muted); }
-  .tsw-formula {
-    margin: 8px 0 0;
-    padding: 6px 8px;
-    border-radius: 8px;
-    background: var(--soft);
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--navy2);
-    line-height: 1.45;
-    font-variant-numeric: tabular-nums;
-  }
-  .tsw-msg {
-    margin: 7px 0 0;
-    padding: 7px 9px;
-    border-radius: 8px;
-    font-size: 11.5px;
-    line-height: 1.5;
-    font-weight: 600;
-    border: 1px solid transparent;
-  }
-  .tsw-msg.is-ok { background: var(--teal-bg); border-color: #a7e3d6; color: #0b5e57; }
-  .tsw-msg.is-warn { background: var(--red-bg); border-color: #f6c9c4; color: var(--red); }
-  .tsw-msg.is-tip { background: var(--amber-bg); border-color: #f3d59b; color: var(--amber); }
-  .tsw-detail {
-    margin: 7px 0 0;
-    padding-top: 6px;
-    border-top: 1px dashed var(--line);
-    font-size: 11px;
-    line-height: 1.5;
-    color: var(--muted);
-  }
-
-  /* ISA 3종 비교 행 */
-  .tsw-isa-cap { margin: 6px 0 6px; font-size: 11px; color: var(--muted); line-height: 1.45; }
-  .tsw-isa-rows { display: flex; flex-direction: column; gap: 6px; }
-  .tsw-isa-row {
-    min-width: 0;
-    padding: 8px 10px 9px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: #fff;
-  }
-  .tsw-isa-row.is-selected { border-color: var(--teal); background: var(--teal-bg); box-shadow: inset 0 0 0 1px var(--teal); }
-  .tsw-isa-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
-  .tsw-isa-name { font-size: 12.5px; font-weight: 800; color: var(--navy); line-height: 1.3; }
-  .tsw-isa-tag {
-    display: inline-block;
-    margin-left: 4px;
-    padding: 1px 6px;
-    border-radius: 999px;
-    background: var(--teal);
-    color: #fff;
-    font-size: 9.5px;
-    font-weight: 700;
-    vertical-align: middle;
-    white-space: nowrap;
-  }
-  .tsw-isa-save { font-size: 11.5px; font-weight: 800; color: var(--teal); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .tsw-isa-save.is-base { color: var(--muted); font-weight: 600; }
-  .tsw-isa-row .tsw-bar { height: 6px; border-radius: 999px; background: #e3ebf3; overflow: hidden; margin-top: 6px; }
-  .tsw-bar-fill { width: 0; height: 100%; border-radius: 999px; transition: width .25s ease; }
-  #tsw-isa-bar-general { background: #94a3b8; }
-  #tsw-isa-bar-isaGeneral { background: var(--navy2); }
-  #tsw-isa-bar-isaSeomin { background: var(--teal); }
-  .tsw-isa-row .tsw-rows { margin-top: 6px; }
-  .tsw-isa-detail { margin: 5px 0 0; font-size: 10.5px; line-height: 1.45; color: var(--muted); }
-
-  /* 가정·주의 */
-  .tsw-notes {
-    margin: 10px 0 0;
-    padding: 8px 11px 9px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--soft);
-    font-size: 11px;
-    line-height: 1.55;
-    color: #4b5563;
-  }
-  .tsw-notes p { margin: 0; }
-  .tsw-notes p + p { margin-top: 3px; }
-  .tsw-notes b { color: var(--navy); }
-
-  /* 전환 CTA */
-  .tsw-cta {
-    margin-top: 11px;
-    padding: 12px 13px 12px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #0f2942 0%, #163a5f 100%);
-    color: #fff;
-  }
-  .tsw-cta-eyebrow { margin: 0 0 2px; font-size: 10.5px; font-weight: 700; color: #7dd3c7; letter-spacing: .02em; }
-  .tsw-cta-title { margin: 0; font-size: 14.5px; font-weight: 800; line-height: 1.35; }
-  .tsw-cta-desc { margin: 4px 0 9px; font-size: 12px; line-height: 1.45; color: #cbd5e1; }
-  .tsw-cta-btn {
-    display: block;
-    padding: 10px 12px;
-    border-radius: 9px;
-    background: #fff;
-    color: var(--navy);
-    font-size: 13.5px;
-    font-weight: 800;
-    text-align: center;
-    text-decoration: none;
-    line-height: 1.35;
-  }
-  .tsw-cta-btn.is-disabled { opacity: .55; cursor: default; }
-  .tsw-cta-note { margin: 6px 0 0; font-size: 10px; line-height: 1.4; color: #94a3b8; }
-  .tsw-sponsored {
-    display: inline-block;
-    margin-left: 5px;
-    padding: 1px 6px;
-    border-radius: 4px;
-    background: rgba(255, 255, 255, .18);
-    font-size: 9.5px;
-    font-weight: 700;
-    vertical-align: middle;
-  }
-  .tsw-cta-links { margin: 10px 0 0; padding: 8px 0 0; border-top: 1px solid rgba(255, 255, 255, .16); list-style: none; }
-  .tsw-cta-links li + li { margin-top: 3px; }
-  .tsw-cta-links a {
-    display: block;
-    font-size: 11.5px;
-    line-height: 1.45;
-    color: #cbd5e1;
-    text-decoration: none;
-    padding-left: 10px;
-    position: relative;
-  }
-  .tsw-cta-links a::before { content: "›"; position: absolute; left: 0; color: #7dd3c7; }
-  .tsw-cta-links a:hover { color: #fff; }
-  .tsw-foot { margin: 8px 2px 0; font-size: 10.5px; line-height: 1.5; color: #6b7280; }
-  .tsw-foot b { color: var(--navy); }
 </style>
 </head>
 <body>
-<main class="tsw" id="tsw-root">
-  <header class="tsw-head">
-    <p class="tsw-kicker">투자탐험가 · 절세 계산기</p>
-    <h1 class="tsw-title">연금저축·IRP 세액공제 &amp; ISA 절세 계산기</h1>
-    <p class="tsw-sub">올해 연금저축·IRP에 넣은 돈과 예상 배당·이자 수익을 넣으면, 연말정산 예상 환급액과 ISA로 더 아끼는 세금을 바로 계산합니다.</p>
+<main class="w" id="tsw-root">
+  <header>
+    <h1 class="w-title">연금저축·IRP, 세금 얼마나 돌려받을까요?</h1>
+    <p class="w-sub">1년에 넣는 돈만 고르면 연말정산에서 돌려받을 세금을 바로 알려드려요.</p>
   </header>
 
-  <section class="tsw-inputs" aria-label="납입액과 수익 입력">
-    <div class="tsw-field">
-      <label for="tsw-pension">연간 연금저축 납입액</label>
-      <div class="tsw-input-wrap">
-        <input id="tsw-pension" type="number" inputmode="numeric" min="0" max="100000" step="10" value="600" aria-describedby="tsw-pension-unit tsw-pension-hint">
-        <span id="tsw-pension-unit">만원</span>
-      </div>
-      <small id="tsw-pension-hint">공제 한도 600만원</small>
-    </div>
-    <div class="tsw-field">
-      <label for="tsw-irp">연간 IRP 추가 납입액</label>
-      <div class="tsw-input-wrap">
-        <input id="tsw-irp" type="number" inputmode="numeric" min="0" max="100000" step="10" value="300" aria-describedby="tsw-irp-unit tsw-irp-hint">
-        <span id="tsw-irp-unit">만원</span>
-      </div>
-      <small id="tsw-irp-hint">연금저축과 합산 900만원</small>
-    </div>
-    <div class="tsw-field">
-      <label for="tsw-income">예상 배당·이자 수익</label>
-      <div class="tsw-input-wrap">
-        <input id="tsw-income" type="number" inputmode="numeric" min="0" max="100000" step="10" value="250" aria-describedby="tsw-income-unit tsw-income-hint">
-        <span id="tsw-income-unit">만원</span>
-      </div>
-      <small id="tsw-income-hint">ISA 기간(3년) 합산 순이익</small>
-    </div>
+  <p class="w-q" id="tsw-q1"><b>1</b>1년에 연금저축·IRP에 넣는 돈</p>
+  <div class="w-field">
+    <input id="tsw-amount" type="number" inputmode="numeric" min="0" max="100000" step="10" value="900" aria-labelledby="tsw-q1" aria-describedby="tsw-amount-unit">
+    <span class="w-unit" id="tsw-amount-unit">만원</span>
+  </div>
+  <div class="w-chips" role="group" aria-label="납입액 빠른 선택">
+    <button type="button" class="w-chip" data-amount="300">300만원</button>
+    <button type="button" class="w-chip" data-amount="600">600만원</button>
+    <button type="button" class="w-chip is-on" data-amount="900">900만원</button>
+  </div>
+
+  <p class="w-q" id="tsw-q2"><b>2</b>연봉(총급여)은요?</p>
+  <div class="w-seg" role="group" aria-labelledby="tsw-q2">
+    <button type="button" class="w-chip is-on" data-band="le55">5,500만원 이하<small>16.5% 돌려받아요</small></button>
+    <button type="button" class="w-chip" data-band="gt55">5,500만원 초과<small>13.2% 돌려받아요</small></button>
+  </div>
+
+  <p class="w-q" id="tsw-q3"><b>3</b>3년 동안 받을 배당·이자 수익 (ISA 비교)</p>
+  <div class="w-field">
+    <input id="tsw-income" type="number" inputmode="numeric" min="0" max="100000" step="10" value="250" aria-labelledby="tsw-q3" aria-describedby="tsw-income-unit">
+    <span class="w-unit" id="tsw-income-unit">만원</span>
+  </div>
+  <div class="w-chips" role="group" aria-label="배당·이자 수익 빠른 선택">
+    <button type="button" class="w-chip" data-income="100">100만원</button>
+    <button type="button" class="w-chip is-on" data-income="250">250만원</button>
+    <button type="button" class="w-chip" data-income="500">500만원</button>
+  </div>
+
+  <section class="w-hero" aria-live="polite" aria-label="결과">
+    <p class="w-hero-label">연말정산에서 돌려받는 세금</p>
+    <p class="w-hero-value" id="tsw-refund">-</p>
+    <p class="w-hero-line" id="tsw-line">-</p>
   </section>
 
-  <section class="tsw-options" aria-label="소득 구간과 ISA 유형 선택">
-    <fieldset class="tsw-seg">
-      <legend>총급여 구간 (세액공제율 · 지방소득세 포함)</legend>
-      <label><input type="radio" name="tsw-salary-band" value="le55" checked><span><b>5,500만원 이하</b><small>공제율 16.5%</small></span></label>
-      <label><input type="radio" name="tsw-salary-band" value="gt55"><span><b>5,500만원 초과</b><small>공제율 13.2%</small></span></label>
-    </fieldset>
-    <fieldset class="tsw-seg">
-      <legend>ISA 유형 (비과세 한도)</legend>
-      <label><input type="radio" name="tsw-isa-type" value="general" checked><span><b>ISA 일반형</b><small>비과세 200만원</small></span></label>
-      <label><input type="radio" name="tsw-isa-type" value="seomin"><span><b>ISA 서민형</b><small>비과세 400만원</small></span></label>
-    </fieldset>
-  </section>
-  <p class="tsw-hint">근로소득만 있으면 총급여 5,500만원, 종합소득이 있으면 종합소득금액 4,500만원이 기준입니다. 서민형은 총급여 5,000만원 이하(종합소득 3,800만원 이하)일 때 가입할 수 있습니다.</p>
-
-  <section class="tsw-summary" aria-live="polite" aria-label="절세 요약">
-    <div class="tsw-stat is-hero">
-      <p class="tsw-stat-label">합산 절세 금액</p>
-      <p class="tsw-stat-value" id="tsw-total-value">-</p>
-      <p class="tsw-stat-sub" id="tsw-total-sub">연말정산 환급 + ISA 절세</p>
+  <section class="w-tiles" aria-live="polite">
+    <div class="w-tile">
+      <p class="w-tile-label">세금 혜택 받는 돈</p>
+      <p class="w-tile-value" id="tsw-ded">-</p>
+      <p class="w-tile-sub" id="tsw-ded-sub">-</p>
     </div>
-    <div class="tsw-stat">
-      <p class="tsw-stat-label">연말정산 예상 환급액</p>
-      <p class="tsw-stat-value" id="tsw-refund-value">-</p>
-      <p class="tsw-stat-sub" id="tsw-refund-sub">-</p>
-    </div>
-    <div class="tsw-stat">
-      <p class="tsw-stat-label">ISA 활용 시 추가 절세액</p>
-      <p class="tsw-stat-value" id="tsw-isasave-value">-</p>
-      <p class="tsw-stat-sub" id="tsw-isasave-sub">-</p>
+    <div class="w-tile">
+      <p class="w-tile-label">ISA로 아끼는 세금</p>
+      <p class="w-tile-value" id="tsw-isa-save">-</p>
+      <p class="w-tile-sub" id="tsw-isa-sub">-</p>
     </div>
   </section>
 
-  <section class="tsw-results" aria-live="polite" aria-label="세액공제와 ISA 비교 상세">
-    <article class="tsw-card" id="tsw-card-deduction">
-      <div class="tsw-card-head">
-        <h2>연금저축·IRP 세액공제</h2>
-        <span class="tsw-pill accent" id="tsw-ded-rate">-</span>
-      </div>
-      <p class="tsw-big" id="tsw-ded-refund">-</p>
-      <p class="tsw-big-label">연말정산 예상 환급액</p>
-      <dl class="tsw-rows">
-        <div><dt>연금저축 공제대상</dt><dd id="tsw-ded-pension">-</dd></div>
-        <div><dt>IRP 공제대상</dt><dd id="tsw-ded-irp">-</dd></div>
-        <div><dt>소득세 공제</dt><dd id="tsw-ded-income-tax">-</dd></div>
-        <div><dt>지방소득세 공제</dt><dd id="tsw-ded-local-tax">-</dd></div>
-      </dl>
-      <p class="tsw-formula" id="tsw-ded-formula">-</p>
-      <p class="tsw-msg is-ok" id="tsw-limit-msg">-</p>
-      <p class="tsw-detail" id="tsw-ded-detail">-</p>
-    </article>
+  <p class="w-msg tip" id="tsw-msg">-</p>
 
-    <article class="tsw-card" id="tsw-card-isa">
-      <div class="tsw-card-head">
-        <h2>일반계좌 vs ISA 세금</h2>
-        <span class="tsw-pill" id="tsw-isa-selected-pill">-</span>
-      </div>
-      <p class="tsw-isa-cap" id="tsw-isa-cap">-</p>
-      <div class="tsw-isa-rows">
-        <div class="tsw-isa-row" id="tsw-isa-row-general">
-          <div class="tsw-isa-head">
-            <span class="tsw-isa-name">일반계좌<span class="tsw-isa-tag" id="tsw-isa-tag-general" hidden>내 선택</span></span>
-            <span class="tsw-isa-save is-base" id="tsw-isa-save-general">기준</span>
-          </div>
-          <div class="tsw-bar" aria-hidden="true"><div class="tsw-bar-fill" id="tsw-isa-bar-general"></div></div>
-          <dl class="tsw-rows">
-            <div><dt>세금 <em id="tsw-isa-rate-general">15.4%</em></dt><dd id="tsw-isa-tax-general">-</dd></div>
-            <div><dt>세후 수익</dt><dd id="tsw-isa-after-general">-</dd></div>
-          </dl>
-          <p class="tsw-isa-detail" id="tsw-isa-detail-general">-</p>
-        </div>
-        <div class="tsw-isa-row" id="tsw-isa-row-isaGeneral">
-          <div class="tsw-isa-head">
-            <span class="tsw-isa-name">ISA 일반형<span class="tsw-isa-tag" id="tsw-isa-tag-isaGeneral" hidden>내 선택</span></span>
-            <span class="tsw-isa-save" id="tsw-isa-save-isaGeneral">-</span>
-          </div>
-          <div class="tsw-bar" aria-hidden="true"><div class="tsw-bar-fill" id="tsw-isa-bar-isaGeneral"></div></div>
-          <dl class="tsw-rows">
-            <div><dt>세금 <em id="tsw-isa-rate-isaGeneral">-</em></dt><dd id="tsw-isa-tax-isaGeneral">-</dd></div>
-            <div><dt>세후 수익</dt><dd id="tsw-isa-after-isaGeneral">-</dd></div>
-          </dl>
-          <p class="tsw-isa-detail" id="tsw-isa-detail-isaGeneral">-</p>
-        </div>
-        <div class="tsw-isa-row" id="tsw-isa-row-isaSeomin">
-          <div class="tsw-isa-head">
-            <span class="tsw-isa-name">ISA 서민형<span class="tsw-isa-tag" id="tsw-isa-tag-isaSeomin" hidden>내 선택</span></span>
-            <span class="tsw-isa-save" id="tsw-isa-save-isaSeomin">-</span>
-          </div>
-          <div class="tsw-bar" aria-hidden="true"><div class="tsw-bar-fill" id="tsw-isa-bar-isaSeomin"></div></div>
-          <dl class="tsw-rows">
-            <div><dt>세금 <em id="tsw-isa-rate-isaSeomin">-</em></dt><dd id="tsw-isa-tax-isaSeomin">-</dd></div>
-            <div><dt>세후 수익</dt><dd id="tsw-isa-after-isaSeomin">-</dd></div>
-          </dl>
-          <p class="tsw-isa-detail" id="tsw-isa-detail-isaSeomin">-</p>
-        </div>
-      </div>
-      <p class="tsw-detail" id="tsw-isa-detail">-</p>
-    </article>
-  </section>
+  <details class="w-more">
+    <summary>계산 기준과 주의사항</summary>
+    <div class="w-more-body">
+      <p><b>연금저축·IRP</b> 연금저축은 1년에 600만원까지, IRP(개인형 퇴직연금)를 합치면 900만원까지 세금을 돌려받을 수 있어요. 연봉 5,500만원 이하는 넣은 돈의 16.5%, 5,500만원 초과는 13.2%를 연말정산에서 돌려받아요(지방소득세 포함).</p>
+      <p><b>ISA</b> 3년 동안 번 배당·이자 중 200만원까지는 세금이 0원이에요. 일반 계좌는 15.4%를 세금으로 내요. 연봉 5,000만원 이하라면 서민형 ISA(비과세 400만원)를 쓸 수 있어요.</p>
+      <p><b>주의</b> 세금을 낼 금액이 적으면 돌려받는 금액도 줄어들 수 있어요. 900만원을 넘겨 넣은 돈은 그해 세금 혜택이 없어요. 2026년 세법 기준 참고용이며 세무 자문이 아니에요.</p>
+    </div>
+  </details>
 
-  <section class="tsw-notes" id="tsw-notes" aria-label="계산 기준과 주의사항">
-    <p>계산 기준을 불러오는 중입니다.</p>
-  </section>
+  <a class="w-cta" id="tsw-cta" href="https://invest-join.tistory.com/entry/pension-savings-irp-900-dec31" target="_blank" rel="noopener noreferrer">
+    <p class="w-cta-label">이어서 읽기</p>
+    <p class="w-cta-title" id="tsw-cta-title">연금저축 900만원, 148만원 되는 배분</p>
+    <p class="w-cta-more" id="tsw-cta-desc">연금저축 600만원 + IRP 300만원, 12월 31일 납입 마감까지 정리했어요.</p>
+  </a>
+  <ul class="w-links" id="tsw-links" aria-label="함께 읽기"></ul>
 
-  <section class="tsw-cta" id="tsw-cta" aria-label="다음 단계">
-    <p class="tsw-cta-eyebrow" id="tsw-cta-eyebrow">다음 단계</p>
-    <p class="tsw-cta-title" id="tsw-cta-title"><span id="tsw-cta-title-text">연금저축 900만원, 148만원 되는 배분</span><span class="tsw-sponsored" id="tsw-cta-sponsored" hidden>제휴 링크</span></p>
-    <p class="tsw-cta-desc" id="tsw-cta-desc"></p>
-    <a class="tsw-cta-btn" id="tsw-cta-btn" href="#">연금저축·IRP 배분 읽기</a>
-    <p class="tsw-cta-note" id="tsw-cta-note" hidden></p>
-    <ul class="tsw-cta-links" id="tsw-cta-links" aria-label="함께 읽기"></ul>
-  </section>
-
-  <p class="tsw-foot"><b>참고</b> 이 계산기는 2026년 현행 소득세법·조세특례제한법을 바탕으로 한 단순 추정 도구이며, 세무·투자 자문이나 특정 상품 가입 권유가 아닙니다. 실제 환급액은 결정세액·다른 공제·금융소득종합과세 등 개인 상황에 따라 달라질 수 있으니 홈택스 연말정산 미리보기와 국세청 안내를 확인하세요.</p>
+  <p class="w-foot">참고용 단순 계산이에요. 실제 환급액은 결정세액·다른 공제 등 개인 상황에 따라 달라질 수 있어요.</p>
 </main>
 <script src="config.js"></script>
 <script src="widget.js"></script>
