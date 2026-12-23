@@ -179,3 +179,8 @@ RESULT: 197/197 PASS · ALL PASS
 - ISA 비과세 한도(200/400만원)는 **계좌 기간 전체 순이익 합산 기준**이므로, 입력란의 “예상 배당·이자 수익”은 ISA 기간(3년) 합산 순이익으로 해석합니다.
 - 2027년 1월 1일 이후 납입분부터 청년 IRP 공제율 상향(15%)과 ISA 만기 전환 추가 한도 3년 통산(300만원)이 시행될 예정입니다(2026-12-10 #172 글 기준). 시행 후 `config.js`·문구를 갱신하세요.
 - 세법·공제 한도가 바뀌면 `config.js` 수정 후 `test_widget.py`를 다시 실행하세요. 투자·세무 자문이 아닙니다.
+
+## 📌 투자탐험가 실측 DB·해설
+
+- [연금저축 900만원, 148만원 되는 배분](https://invest-join.tistory.com/entry/pension-savings-irp-900-dec31)
+- [코인 거래 세금 2029년 — 2027년, 2029년, 2030년에 각각 벌어지는 일](https://invest-join.tistory.com/entry/coin-tax-2029-2027-reporting-timeline)
