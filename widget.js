@@ -47,6 +47,12 @@
 
   var POST_MESSAGE_TYPE = 'tax-saver-widget:height';
   var DEFAULT_AMOUNT = 900;
+  var ALLOWED_ORIGINS = ['https://choinkue.github.io', 'https://invest-join.tistory.com'];
+  // 로컬·동일 출처 테스트용: 현재 페이지가 http/https이면 자기 출처를 허용
+  if (typeof window !== 'undefined' && window.location && /^https?:\/\//.test(window.location.origin) &&
+      ALLOWED_ORIGINS.indexOf(window.location.origin) === -1) {
+    ALLOWED_ORIGINS.push(window.location.origin);
+  }
 
   /* ---------- 유틸 ---------- */
 
@@ -442,10 +448,19 @@
     return h;
   }
 
+  // 전송 대상: 허용된 referrer → 허용된 자기 출처 → 기본 출처
+  function targetOrigin() {
+    var ref = '';
+    try { ref = new URL(document.referrer).origin; } catch (e) { /* referrer 없음 */ }
+    if (ALLOWED_ORIGINS.indexOf(ref) !== -1) return ref;
+    if (ALLOWED_ORIGINS.indexOf(window.location.origin) !== -1) return window.location.origin;
+    return 'https://choinkue.github.io';
+  }
+
   function postHeight() {
     if (typeof window === 'undefined' || !window.parent || window.parent === window) return;
     try {
-      window.parent.postMessage({ type: POST_MESSAGE_TYPE, height: contentHeight() }, '*');
+      window.parent.postMessage({ type: POST_MESSAGE_TYPE, height: contentHeight() }, targetOrigin());
     } catch (e) { /* ignore */ }
   }
 
@@ -645,6 +660,7 @@
     if (resetBtn) resetBtn.addEventListener('click', reset);
 
     window.addEventListener('message', function (e) {
+      if (ALLOWED_ORIGINS.indexOf(e.origin) === -1) return;
       var data = e.data;
       if (data && data.type === 'calc-hub:example' && data.widget === 'tax-saver') applyExample(data.example);
     });
