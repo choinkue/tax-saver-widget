@@ -47,7 +47,7 @@
 
   var POST_MESSAGE_TYPE = 'tax-saver-widget:height';
   var DEFAULT_AMOUNT = 900;
-  var ALLOWED_ORIGINS = ['https://choinkue.github.io'];
+  var ALLOWED_ORIGINS = ['https://choinkue.github.io', 'https://invest-join.tistory.com'];
   // 로컬·동일 출처 테스트용: 현재 페이지가 http/https이면 자기 출처를 허용
   if (typeof window !== 'undefined' && window.location && /^https?:\/\//.test(window.location.origin) &&
       ALLOWED_ORIGINS.indexOf(window.location.origin) === -1) {
