@@ -83,6 +83,11 @@
   .w-more-body{padding:2px 14px 14px;background:#fff;border-top:1px solid var(--line)}
   .w-more-body p{margin:9px 0 0;font-size:16px;line-height:1.6;color:#374151}
   .w-more-body b{color:var(--navy)}
+  .w-2027-list{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+  .w-2027-list li{position:relative;padding-left:24px;font-size:16px;line-height:1.6;color:#374151}
+  .w-2027-list li::before{content:"✓";position:absolute;left:0;top:0;font-weight:900;color:var(--accent)}
+  .w-2027-list b{color:var(--navy)}
+  .w-more-body p.w-2027-warn{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--warm-gold);background:var(--gold-bg);font-size:16px;font-weight:700;line-height:1.55;color:#4a3a1a}
   .w-cta{display:block;margin-top:12px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#17365d,#1d4f91);color:#fff;text-decoration:none}
   .w-cta-label{margin:0;font-size:15px;font-weight:700;color:#7de3c4}
   .w-cta-title{margin:2px 0 0;font-size:18px;font-weight:800;line-height:1.35}
@@ -207,6 +212,19 @@
       <p><b>연금저축·IRP</b> 연금저축은 1년에 600만원까지, IRP(개인형 퇴직연금)를 합치면 900만원까지 세금을 돌려받을 수 있어요. 연봉 5,500만원 이하는 넣은 돈의 16.5%, 5,500만원 초과는 13.2%를 연말정산에서 돌려받아요(지방소득세 포함).</p>
       <p><b>ISA</b> 3년 동안 번 배당·이자 중 200만원까지는 세금이 0원이에요. 일반 계좌는 15.4%를 세금으로 내요. 연봉 5,000만원 이하라면 서민형 ISA(비과세 400만원)를 쓸 수 있어요.</p>
       <p><b>주의</b> 세금을 낼 금액이 적으면 돌려받는 금액도 줄어들 수 있어요. 900만원을 넘겨 넣은 돈은 그해 세금 혜택이 없어요. 2026년 세법 기준 참고용이며 세무 자문이 아니에요. 입력값은 서버로 보내지 않고 이 브라우저에만 기억해 둬요.</p>
+    </div>
+  </details>
+
+  <details class="w-more" id="tsw-2027">
+    <summary>2027년 1월 1일 시행 변경 안내 (소득세법 제22151호)</summary>
+    <div class="w-more-body">
+      <p><b>2027년 1월 1일부터 시행되는 소득세법 일부개정(법률 제22151호, 2026년 12월 22일 공포)</b> 내용을 정리했어요. 위 계산기는 지금처럼 <b>2026년 귀속 연말정산 기준</b>으로 계산해요.</p>
+      <ul class="w-2027-list">
+        <li><b>청년 IRP 세액공제율 12% → 15%</b> 퇴직연금계좌(IRP)에 낸 돈에만 적용되고, 소득 수준과 상관없이 15%(지방소득세 포함 16.5%)로 올라가요. 연금저축 납입분은 그대로예요. 대상이 되는 청년의 나이·범위는 대통령령(시행령)에서 정해요.</li>
+        <li><b>기본공제 대상자 기준 완화</b> 소득금액 100만 원 → 300만 원, 근로소득만 있는 경우 총급여 500만 원 → 750만 원.</li>
+        <li><b>가상자산 과세 2년 유예</b> 시행일이 2027년 1월 1일 → 2029년 1월 1일로 미뤄져요.</li>
+      </ul>
+      <p class="w-2027-warn"><b>주의</b> 2026년 귀속 연말정산(12월 31일 납입 마감)은 지금 화면의 현행 기준(한도 600만 원·900만 원, 16.5%·13.2%)이 그대로 적용돼요. 청년 IRP 15%는 2027년 1월 1일 이후 납입분부터예요.</p>
     </div>
   </details>
 
